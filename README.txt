@@ -1,0 +1,1 @@
+Deploy the entire extracted folder to an HTTPS static host, such as Netlify Drop. Open the resulting HTTPS URL in Safari, Share, Add to Home Screen. Open once online to cache the app. Added tracks and preferences are stored locally, not synced. Export CSV for backup. Original BPM data is unchanged.
