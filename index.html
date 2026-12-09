@@ -123,4 +123,16 @@ function useGlobal(action){const clean=x=>x.trim().replace(/[|\r\n]/g,' '),a=cle
 $('gplay').onclick=()=>useGlobal('playing');$('gin').onclick=()=>useGlobal('incoming');$('gsave').onclick=()=>useGlobal('save');
 let taps=[];$('tap').onclick=()=>{const now=performance.now();if(taps.length&&now-taps.at(-1)>2500)taps=[];taps.push(now);if(taps.length>17)taps.shift();if(taps.length>=5){const bpm=60000*(taps.length-1)/(now-taps[0]);$('tapResult').textContent=bpm.toFixed(2)+' BPM · '+taps.length+' taps. Check half/double tempo.';if(bpm<=300){$('gb').value=bpm.toFixed(2);$('ge').value='Tap tempo estimate';$('gs').value='Measured / tap estimate'}}else $('tapResult').textContent=taps.length+' taps'};$('tapReset').onclick=()=>{taps=[];$('tapResult').textContent='At least 5 taps required.'};
 function strategyUpdate(){const a=+$('playingBpm').value,p=+$('playingPitch').value,i=$('incoming').value,b=i===''?0:midpoint(data[+i]);if(!(a>0&&b>0)){ $('strategyResult').textContent='Choose both tracks in Beatmatch Assistant.';return}const actual=a*(1+p/100),m=$('strategy').value,t=m==='middle'?(actual+b)/2:m==='outgoing'?b:actual;const f=x=>(x>=0?'+':'')+x.toFixed(2)+'%';$('strategyResult').textContent='Shared '+t.toFixed(2)+' BPM · Playing '+f((t/a-1)*100)+' · Incoming '+f((t/b-1)*100)}for(const id of ['strategy','playing','playingBpm','playingPitch','incoming'])$(id).addEventListener('input',strategyUpdate);strategyUpdate();
-</script></body></html>
+</script>
+
+<footer style="text-align:center;padding:20px;">
+
+  BPM data provided by
+
+  <a href="https://getsongbpm.com/">GetSongBPM</a>
+
+</footer>
+
+</body>
+
+</html>
