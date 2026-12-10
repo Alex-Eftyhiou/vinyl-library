@@ -15,7 +15,7 @@ h1{margin:0 0 14px}
 .pitch-panel{display:flex;align-items:center;justify-content:space-between;min-height:158px;padding:14px 16px;background:#1d302d;border:1px solid #38544d;border-radius:14px}
 .pitch-panel p{margin:2px 0;font-size:14px}
 .pitch-value{display:block;font-size:clamp(38px,12vw,64px);font-weight:750;line-height:1.12;letter-spacing:-.045em;color:#a0e5d2;font-variant-numeric:tabular-nums}
-.pitch-fader{width:65px;height:104px;flex:none}
+.pitch-fader{width:104px;height:114px;flex:none}
 .advance{margin-top:10px;width:100%}
 .mix-settings,.secondary{margin:12px 0}
 .settings-grid,.preview-main,.preview-other{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -46,15 +46,25 @@ h1{margin:0 0 14px}
 }
 </style></head><body><main><header><b>vinyl<span style="color:#8ce2c9">.</span></b><nav aria-label="Main navigation"><button data-tab="mix" aria-current="page">Mix</button><button data-tab="find">Find</button><button data-tab="collection">Collection</button></nav></header><section id="mix"><h1>Mix</h1><div class="mix-workspace"><div class="mix-decks">
 <div class="deck"><div><h2>Now playing</h2><div class="deck-track"><span id="playingName" class="deck-name">No track selected</span><span id="playingFacts" class="deck-facts" hidden></span></div><span id="playingTempo" class="playing-tempo" hidden></span></div><button id="chooseA">Choose</button></div>
-<div class="deck"><div><h2>Next track</h2><div class="deck-track"><span id="incomingName" class="deck-name">No track selected</span><span id="incomingFacts" class="deck-facts" hidden></span></div></div><button id="chooseB">Choose</button></div>
+<div class="deck"><div><h2>Next track</h2><div class="deck-track"><span id="incomingName" class="deck-name">No track selected</span><span id="incomingFacts" class="deck-facts" hidden></span></div><span id="incomingPosition" class="playing-tempo" hidden></span></div><button id="chooseB">Choose</button></div>
 </div>
 <div class="mix-output"><div class="pitch-panel"><div><h2>Set incoming pitch</h2><output id="pitchResult" class="pitch-value" aria-live="polite">—</output><p id="pitchHint" class="muted">Choose two tracks or enter BPMs.</p><p id="confidence" class="warning"></p></div>
-<svg class="pitch-fader" viewBox="0 0 90 150" role="img" aria-label="Pitch fader position"><rect x="29" y="12" width="5" height="126" rx="2" fill="#53616b"/><path d="M39 12h8 M39 75h8 M39 138h8" stroke="#aebbc3"/><text x="50" y="16" fill="#aebbc3" font-size="11">−</text><text x="50" y="79" fill="#aebbc3" font-size="11">0</text><text x="50" y="142" fill="#aebbc3" font-size="11">+</text><rect id="knob" x="17" y="66" width="29" height="18" rx="4" fill="#8ce2c9"/></svg></div>
+<svg class="pitch-fader" viewBox="0 0 116 126" aria-hidden="true">
+<text x="33" y="11" text-anchor="middle" fill="#b7c5cc" font-size="10">Playing</text>
+<text x="86" y="11" text-anchor="middle" fill="#b7c5cc" font-size="10">Incoming</text>
+<path d="M33 23v84 M86 23v84" stroke="#53616b" stroke-width="4" stroke-linecap="round"/>
+<path d="M19 65h28 M72 65h28" stroke="#b7c5cc"/>
+<text x="5" y="27" fill="#b7c5cc" font-size="10">−</text><text x="5" y="69" fill="#b7c5cc" font-size="10">0</text><text x="5" y="111" fill="#b7c5cc" font-size="10">+</text>
+<rect id="playingKnob" x="22" y="60" width="22" height="10" rx="3" fill="#b7c5cc"/>
+<rect id="incomingKnob" x="75" y="60" width="22" height="10" rx="3" fill="#b7c5cc"/>
+<rect id="targetKnob" x="72" y="58" width="28" height="14" rx="4" fill="none" stroke="#8ce2c9" stroke-width="2" visibility="hidden"/>
+</svg></div>
 <button id="advance" class="primary advance" disabled>Make next track playing</button></div></div>
 <details class="mix-settings"><summary>Manual BPMs and pitch settings</summary><div class="settings-grid">
 <div><label for="aBpm">Playing BPM</label><input id="aBpm" type="number" min="1" max="300" step="any" placeholder="BPM"></div>
 <div><label for="bBpm">Next BPM</label><input id="bBpm" type="number" min="1" max="300" step="any" placeholder="BPM"></div>
-<div><label for="aPitch">Current pitch (%)</label><input id="aPitch" type="number" min="-16" max="16" step="0.01" value="0"></div>
+<div><label for="aPitch">Playing fader (%)</label><input id="aPitch" type="number" min="-16" max="16" step="any" value="0"></div>
+<div><label for="bPitch">Incoming fader now (%)</label><input id="bPitch" type="number" min="-16" max="16" step="any" value="0"></div>
 <div><label for="range">Pitch range</label><select id="range"><option value="8">±8%</option><option value="16">±16%</option></select></div></div>
 <p class="muted">Playing tempo <strong id="actual">—</strong></p>
 <details><summary>Alternative mixing strategies</summary><div id="strategies"></div></details></details>
@@ -78,7 +88,7 @@ function card(track,action,label,extra=''){
   return button;
 }
 function list(id,items,action,label,extra=()=> ''){let el=$(id);el.replaceChildren();if(!items.length){el.textContent='No matching tracks.';return}for(const t of items)el.append(card(t,action,label,extra(t)))}
-function selectTrack(t,s){if(s==='A'){A=t;$('aBpm').value=t.bpm||'';$('aPitch').value=0}else{B=t;$('bBpm').value=t.bpm||''}calculate();tab('mix')}
+function selectTrack(t,s){if(s==='A'){A=t;$('aBpm').value=t.bpm||''}else{B=t;$('bBpm').value=t.bpm||''}calculate();tab('mix')}
 function showDeck(nameId,factsId,track,bpm){
   $(nameId).textContent=track?name(track):valid(bpm)?'Manual tempo':name(track);
   const facts=[];
@@ -92,43 +102,57 @@ function readMix(){
   const playingBpm=Number($('aBpm').value);
   const nextBpm=Number($('bBpm').value);
   const currentPitch=Number($('aPitch').value);
+  const incomingPitch=Number($('bPitch').value);
   const range=Number($('range').value);
   const actual=valid(playingBpm)&&Math.abs(currentPitch)<=16?playingBpm*(1+currentPitch/100):null;
   const nextPitch=actual!==null&&valid(nextBpm)?(actual/nextBpm-1)*100:null;
-  return {playingBpm,nextBpm,currentPitch,range,actual,nextPitch};
+  return {playingBpm,nextBpm,currentPitch,incomingPitch,range,actual,nextPitch};
 }
 function calculate(){
-  const {playingBpm,nextBpm,currentPitch,range,actual,nextPitch}=readMix();
+  const {playingBpm,nextBpm,currentPitch,incomingPitch,range,actual,nextPitch}=readMix();
   showDeck('playingName','playingFacts',A,playingBpm);
   showDeck('incomingName','incomingFacts',B,nextBpm);
   const actualLabel=actual===null?'':Number(actual.toFixed(2))+' BPM';
   const playingTempo=$('playingTempo');
-  playingTempo.hidden=!actualLabel||Math.abs(currentPitch)<.005;
-  playingTempo.textContent=playingTempo.hidden?'':`Playing at ${actualLabel} · ${fmt(currentPitch)} pitch`;
+  playingTempo.hidden=!actualLabel;
+  playingTempo.textContent=playingTempo.hidden?'':Math.abs(currentPitch)<.005
+    ? 'Fader at 0.00%' : `Playing at ${actualLabel} · fader ${fmt(currentPitch)}`;
+  const incomingPosition=$('incomingPosition');
+  incomingPosition.hidden=!valid(nextBpm);
+  incomingPosition.textContent=`Fader now ${fmt(incomingPitch)}`;
+  const movement=nextPitch===null?null:nextPitch-incomingPitch;
+  const incomingInRange=Math.abs(incomingPitch)<=range;
   $('actual').textContent=actualLabel||'—';
   $('pitchResult').textContent=nextPitch===null?'—':fmt(nextPitch);
   $('pitchHint').textContent=nextPitch===null
     ? (actual!==null?'Choose the next track or enter its BPM.':'Choose two tracks or enter BPMs.')
     : Math.abs(nextPitch)>range
       ? 'Outside selected range'+(Math.abs(nextPitch)<=16?' — switch to ±16% if available.':'.')
-      : Math.abs(nextPitch)<.005
-        ? `Already matched at ${actualLabel}`
-        : nextPitch>0?'Speed up · move fader down':'Slow down · move fader up';
-  $('knob').setAttribute('y',66+Math.max(-1,Math.min(1,(nextPitch||0)/range))*63);
-  $('advance').disabled=nextPitch===null||Math.abs(nextPitch)>range;
+      : !incomingInRange
+        ? 'Check the incoming fader value against the selected range.'
+        : Math.abs(movement)<.005
+          ? `Already matched at ${actualLabel}`
+          : `Move incoming fader ${movement>0?'down':'up'} ${Math.abs(movement).toFixed(2)} points from ${fmt(incomingPitch)}.`;
+  const faderY=pitch=>65+Math.max(-1,Math.min(1,pitch/range))*42;
+  $('playingKnob').setAttribute('y',faderY(currentPitch)-5);
+  $('incomingKnob').setAttribute('y',faderY(incomingPitch)-5);
+  $('targetKnob').setAttribute('visibility',nextPitch===null||Math.abs(nextPitch)>range?'hidden':'visible');
+  if(nextPitch!==null)$('targetKnob').setAttribute('y',faderY(nextPitch)-7);
+  $('advance').disabled=nextPitch===null||Math.abs(nextPitch)>range||!incomingInRange;
   $('confidence').textContent=[A,B].some(track=>track&&(track.provisional||track.source==='Inherited catalogue'))?'Estimated adjustment — verify BPM and fine-tune by ear.':'';
   $('strategies').textContent=nextPitch===null?'Select both tempos.':`Meet halfway at ${((actual+nextBpm)/2).toFixed(2)} BPM: playing ${fmt(((actual+nextBpm)/2/playingBpm-1)*100)}, incoming ${fmt(((actual+nextBpm)/2/nextBpm-1)*100)}. Match incoming original tempo: playing ${fmt((nextBpm/playingBpm-1)*100)}, incoming 0%.`;
   const candidates=actual?tracks.filter(track=>valid(track.bpm)&&(!A||key(track)!==key(A))&&Math.abs(actual/track.bpm-1)*100<=range).sort((left,right)=>Math.abs(actual/left.bpm-1)-Math.abs(actual/right.bpm-1)).slice(0,6):[];
   list('matches',candidates,track=>selectTrack(track,'B'),'Mix next',track=>fmt((actual/track.bpm-1)*100));
   if(!actual)$('matches').textContent='Set the playing tempo to see matches.';
 }
-$('aBpm').oninput=()=>{A=null;calculate()};$('bBpm').oninput=()=>{B=null;calculate()};$('aPitch').oninput=$('range').onchange=calculate;$('advance').onclick=()=>{
-  const {nextPitch,range}=readMix();
-  if(nextPitch===null||Math.abs(nextPitch)>range)return;
+$('aBpm').oninput=()=>{A=null;calculate()};$('bBpm').oninput=()=>{B=null;calculate()};$('aPitch').oninput=$('bPitch').oninput=$('range').onchange=calculate;$('advance').onclick=()=>{
+  const {nextPitch,currentPitch,incomingPitch,range}=readMix();
+  if(nextPitch===null||Math.abs(nextPitch)>range||Math.abs(incomingPitch)>range)return;
   A=B;
   B=null;
   $('aBpm').value=$('bBpm').value;
   $('aPitch').value=nextPitch.toFixed(4);
+  $('bPitch').value=String(currentPitch);
   $('bBpm').value='';
   calculate();
 };
