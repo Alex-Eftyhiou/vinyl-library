@@ -1,242 +1,123 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101418"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>Vinyl — V8</title><style>
-*{box-sizing:border-box}body{margin:0;background:#101418;color:#eef2f4;font:16px system-ui;line-height:1.45}main{max-width:760px;margin:auto;padding:24px 16px 110px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}header b{font-size:28px;letter-spacing:-1.5px}h1{font-size:26px;margin:0 0 6px}h2{font-size:18px;margin:0 0 12px}p{margin:8px 0}small,.muted{color:#aebbc3}label{display:block;margin:10px 0 4px}input,select,button{font:inherit;color:inherit;background:#242d34;border:1px solid #53616b;border-radius:10px;min-height:46px;padding:10px 12px}input,select{width:100%}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button.primary{background:#8ce2c9;color:#10221e;border-color:#8ce2c9;font-weight:700}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8ce2c9;outline-offset:2px}a{color:#8ce2c9}.panel{background:#1b2329;border:1px solid #34414a;border-radius:16px;padding:16px;margin:14px 0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}.grow{flex:1}.track{padding:14px 0;border-bottom:1px solid #34414a}.track:last-child{border:0}.tempo{font-size:25px;font-weight:700;color:#8ce2c9;white-space:nowrap}.big{font-size:48px;letter-spacing:-2px;font-weight:750;color:#8ce2c9}.warning{color:#ffd18c}nav{position:fixed;bottom:0;left:0;right:0;background:#182027;border-top:1px solid #34414a;display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:3}nav button{flex:1;max-width:190px;background:none;border:0;color:#b6c3ca}nav button[aria-current=page]{color:#8ce2c9;background:#263a38;font-weight:700}details{margin:12px 0}summary{cursor:pointer;padding:8px 0;color:#c5d1d7}dialog{background:#1b2329;color:#eef2f4;border:1px solid #53616b;border-radius:16px;width:min(94vw,500px);max-height:85vh;overflow:auto}dialog::backdrop{background:#000a}input[type=range]{padding:0;accent-color:#8ce2c9}footer{margin-top:30px;font-size:13px;color:#aebbc3} [hidden]{display:none!important}.fader{height:150px;width:90px;float:right}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1} @media(min-width:650px){.decks{display:grid;grid-template-columns:1fr 1fr;gap:14px}.decks .panel{margin:14px 0}} 
-header{margin-bottom:16px}
-h1{margin:0 0 14px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.mix-decks{display:grid;gap:1px;margin-bottom:14px;overflow:hidden;border-radius:14px;background:#303a40}
-.deck{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#1b2227}
-.deck h2,.pitch-panel h2{margin:0 0 3px;font-size:14px;color:#b7c5cc}
-.deck-name{font-weight:650;overflow-wrap:anywhere}
-.deck-track{display:flex;align-items:baseline;gap:3px 9px;flex-wrap:wrap}
-.deck-facts{color:#a0e5d2;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
-.playing-tempo{display:block;margin-top:2px;color:#b7c5cc;font-size:13px;font-variant-numeric:tabular-nums}
-.track-key{display:block;margin-top:2px;color:#b7c5cc;font-size:12px;font-weight:600;text-align:right}
-.deck button{flex-shrink:0}
-.pitch-panel{display:flex;align-items:center;justify-content:space-between;min-height:158px;padding:14px 16px;background:#1d302d;border:1px solid #38544d;border-radius:14px}
-.pitch-panel p{margin:2px 0;font-size:14px}
-.pitch-value{display:block;font-size:clamp(38px,12vw,64px);font-weight:750;line-height:1.12;letter-spacing:-.045em;color:#a0e5d2;font-variant-numeric:tabular-nums}
-.pitch-fader{width:104px;height:114px;flex:none}
-.advance{margin-top:10px;width:100%}
-.mix-settings,.secondary{margin:12px 0}
-.settings-grid,.preview-main,.preview-other{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.preview-other{grid-template-columns:repeat(3,1fr);margin-top:8px}
-#preview p:empty{display:none}
-#previewTitle{margin:0;overflow-wrap:anywhere}
-#previewBpm{margin:5px 0}
-.search-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.search-bar input{margin:0}
-.track.track-row{display:flex;width:100%;align-items:flex-start;justify-content:space-between;gap:10px;text-align:left;background:none;border:0;border-radius:0;border-bottom:1px solid #333f46;padding:12px 0;white-space:normal;cursor:pointer}
-.track-info{display:grid;min-width:0;gap:2px;overflow-wrap:anywhere}
-.track-release{font-size:13px;color:#c7d2d8}
-.track-row .tempo{white-space:nowrap;font-variant-numeric:tabular-nums}
-.track-row .tempo small{font-size:11px}
-#backCollection{margin-bottom:12px}
-@media(min-width:560px){.mix-decks{grid-template-columns:1fr 1fr}}
-@media(min-width:820px){
-  main{max-width:1140px;padding:28px 32px 48px}
-  header{gap:24px;margin-bottom:34px}
-  nav{position:static;gap:4px;padding:4px;border:1px solid #34414a;border-radius:14px}
-  nav button{min-width:100px;max-width:none}
-  .mix-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
-  .mix-decks{grid-template-columns:1fr;margin-bottom:0}
-  .deck{min-height:102px}
-  .pitch-panel{min-height:194px}
-  .track.track-row{padding-inline:10px}
-  .track.track-row:hover{background:#1b2227}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101418"><title>Vinyl V9</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101418;color:#eef2f4;font:16px system-ui;line-height:1.45}main{max-width:680px;margin:auto;padding:24px 16px 110px}h1{font-size:26px}h2{font-size:18px;margin:0 0 8px}p{margin:8px 0}small,.muted{color:#aebbc3}label{display:block;margin:8px 0 4px}input,select,button{font:inherit;color:inherit;background:#242d34;border:1px solid #53616b;border-radius:10px;min-height:44px;padding:8px 12px}input,select{width:100%;min-width:0}button{cursor:pointer}button:disabled{opacity:.45}button.primary{background:#8ce2c9;color:#10221e;font-weight:700;border-color:#8ce2c9;width:100%}a{color:#8ce2c9}.panel{background:#1b2329;border-radius:16px;padding:16px;margin:12px 0}.result{background:#1c302d;border:1px solid #395952}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row>*{min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big{font-size:40px;font-weight:750;color:#9be4d2;letter-spacing:-1px}.warning{color:#ffd18c}.track{padding:12px 0;border-bottom:1px solid #34414a}nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#182027;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #34414a}nav button{flex:1;border:0;background:none;padding:8px 4px}nav button[aria-current]{background:#263a38;color:#8ce2c9}details{margin:12px 0}summary{cursor:pointer;color:#c5d1d7}dialog{background:#1b2329;color:#eef2f4;border:1px solid #53616b;border-radius:16px;width:min(94vw,500px);max-height:85vh;overflow:auto}dialog::backdrop{background:#000a}[hidden]{display:none!important}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8ce2c9}footer{font-size:13px;color:#aebbc3;margin-top:24px}.fader{width:100%;height:110px}.title{overflow-wrap:anywhere}.compact{font-size:14px} </style></head><body><main><section id="mix"><div class="row"><h1>Mix</h1><small>V9</small></div><div id="decks"></div><div id="plan" class="panel result" aria-live="polite" hidden></div><button id="advance" class="primary" disabled>Complete transition</button><p id="mixStatus" role="status" class="warning"></p><details><summary>Closest matches in your collection</summary><div id="matches"></div></details><details><summary>Session controls</summary><button id="resetSession">Clear session</button></details></section><section id="find" hidden><h1>Find</h1><form id="searchForm"><label for="query">Artist and track</label><input id="query" placeholder="Artist — Track" required><div class="row"><button type="submit">Search online</button><button type="button" id="manual">Add manually</button></div><details><summary>Separate artist and title</summary><label>Artist<input id="artistOverride"></label><label>Track<input id="titleOverride"></label></details></form><p id="searchStatus" role="status"></p><div id="results"></div><a href="https://getsongbpm.com/" target="_blank" rel="noopener">Manual BPM lookup</a></section><section id="collection" hidden><h1>Collection</h1><div class="row"><span id="count"></span><button id="add">Add track</button></div><input id="filter" placeholder="Search collection" aria-label="Search collection"><label for="sort">Sort by</label><select id="sort"><option value="bpm">BPM</option><option value="artist">Artist</option><option value="release">Release</option></select><label><input id="verified" type="checkbox" style="width:auto;min-height:0"> Hide provisional BPMs</label><label for="genre">Genre</label><select id="genre"><option value="">All</option><option value="B">Breaks</option><option value="D">DnB</option><option value="G">Dubstep / Grime</option><option value="O">Other</option></select><div id="library"></div><button id="export">Export CSV</button></section><section id="prepare" hidden><h1>Prepare</h1><p class="muted">Releases sorted by median BPM. Unknown tempos last.</p><label for="packGenre">Genre</label><select id="packGenre"><option value="">All</option><option value="B">Breaks</option><option value="D">DnB</option><option value="G">Dubstep / Grime</option><option value="O">Other</option></select><div id="packing"></div><button id="exportPack">Export packing order</button></section><footer>Online search: Sonovault. BPM values are estimates unless independently verified.</footer></main><nav><button data-tab="mix" aria-current="page">Mix</button><button data-tab="find">Find</button><button data-tab="collection">Collection</button><button data-tab="prepare">Prepare</button></nav><dialog id="picker"><h2>Choose a track</h2><input id="pickQuery" aria-label="Search tracks" placeholder="Search collection"><div id="pickList"></div><button id="closePicker">Cancel</button></dialog><dialog id="editor"><form id="editForm"><h2>Track details</h2><label>Artist<input id="ea" required></label><label>Track<input id="et" required></label><label>Release<input id="er"></label><label>BPM<input id="eb" type="number" min="1" max="300" step="any"></label><button type="button" id="tap">Tap tempo</button> <small id="tapStatus"></small><label>Source<input id="es"></label><label>Genre<select id="eg"><option value="O">Other</option><option value="B">Breaks</option><option value="D">DnB</option><option value="G">Dubstep / Grime</option></select></label><label>Side<input id="side"></label><p id="editStatus" role="status"></p><button class="primary">Save to collection</button><div class="row"><button type="button" id="useA">Play</button><button type="button" id="useB">Mix next</button><button type="button" id="closeEditor">Cancel</button></div></form></dialog><script>
+const $=id=>document.getElementById(id), valid=n=>Number.isFinite(+n)&&+n>0&&+n<=300, fmt=n=>(n>0?'+':'')+n.toFixed(2)+'%', esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const raw=`130|Plump DJs|A Plump Night Out|Electric Disco|A1|B
+130|Stanton Warriors|She Not In / Or Is She|She Not In|A|B
+130|Stanton Warriors|Headrock / Steal the Pressure|Headrock|A|B
+130|Stanton Warriors|Headrock / Steal the Pressure|Steal the Pressure|B|B|*
+132|Evil Nine|Crooked|Crooked (Original Vocal Mix)||B
+132|Ils|Next Level / Music|Music||B
+132|Stanton Warriors|Pop Ya Cork (Promo)|Pop Ya Cork||B
+133|Adam Freeland|We Want Your Soul|We Want Your Soul (Original)||B
+135|Ils|Next Level / Music|Next Level||B
+135|SCAR|The Wrong Side EP|The Wrong Side (2 Bad Mice Remix)||B
+136|Plump DJs|A Plump Night Out|The Push|B2|B
+136–137|Plump DJs|A Plump Night Out|Move It With Your Mind|C2|B|*
+137|Plump DJs|A Plump Night Out|No Way|A2|B|*
+137|Plump DJs|A Plump Night Out|Scram|D2|B
+138|Plump DJs|A Plump Night Out|Fever|B1|B|*
+140|Plump DJs|A Plump Night Out|Remember My Name|D1|B
+140|SCAR|The Wrong Side EP|Beside Me||D|*
+140|Plastician|Beg to Differ|Intensive Snare|A1|G
+140|Plastician|Beg to Differ|Vio-Lent|C1|G
+140|Plastician|Beg to Differ|Japan|D1|G
+140|N-Type|Dark Matter / HP Sauce|HP Sauce|B|G
+142|Plastician|Beg to Differ|Symptomatic|C3|G
+143|Plastician|Beg to Differ|Badboy Sound|C2|G
+168|Marcus Intalex|Four:Fit EP|Jupiter|B1|D
+170|Calibre|Rudy|More Fool Me|A2|D
+172|LSB|Home EP|Give You Up|A1|D
+172|FD|Pleasure Rooms EP|Shawn Kemp|A1|D
+172|FD|Pleasure Rooms EP|Mama Told Me|A2|D
+172|FD|Pleasure Rooms EP|Double Drizzle|B1|D
+172|FD|Pleasure Rooms EP|Sails|B2|D
+172|Calibre|Shelflife 8|Breather|A2|D
+172|Calibre|Shelflife 8|No Sense|D1|D
+172|Calibre|Shelflife 8|I Can't Change You|D2|D
+172|Calibre|Shelflife 8|Fall Away|E2|D
+172|Calibre|The Deep|Complain|D1|D
+172|Calibre|The Deep|Blind for Bang|F1|D
+172|Calibre|Rudy|Tripping Out|C1|D
+172|Calibre|Rudy|No Stopping|E2|D
+172|Lenzman|Bobby|Rain|A1|D
+172|Lenzman|Bobby|Pictures of You|B1|D
+172|Lenzman|Bobby|Old Song|C1|D
+172|Lenzman|Bobby|My Heart|D1|D
+172|Submorphics|Verona Highway|Lucinda|A1|D
+172|Submorphics|Verona Highway|Orchestra 313|A3|D
+172|DRS|Space Cadet EP|Overdose|A2|D
+172|DRS|Space Cadet EP|Forget This All|B1|D
+172|Tokyo Prose|Twelve Tones|Succotash|A1|D|*
+172|Kimyan Law|Zawadi|Lavender|D1|D
+172|Kimyan Law|Coeur Calme|Eclairage|A2|D
+172|Kimyan Law|Coeur Calme|Run Ames|A5|D
+172|Kimyan Law|Coeur Calme|Ember|A4|D|*
+172|Kimyan Law|Coeur Calme|Copperclock|B2|D|*
+172|Kimyan Law|Coeur Calme|Blur|B3|D|*
+173|Calibre & High Contrast|Mr Majestic / The Other Side|Mr Majestic|A|D|*
+173|Calibre|Mr Majestic / The Other Side|The Other Side|B|D
+173|Calibre|Rudy|Stunted|A1|D
+173|Calibre|Rudy|The Game|B1|D
+173|Calibre|Rudy|Cousin|C2|D
+173|Calibre|Rudy|Dumb Bum|D2|D
+173|Calibre|Rudy|Hard to Believe|F2|D
+174|LSB|Home EP|Fade|A2|D
+174|LSB|Home EP|Home|B1|D
+174|LSB|Home EP|World of Ours|B2|D
+174|Anile|Ceremonial EP|Ceremonial|A1|D
+174|Anile|Ceremonial EP|Flow Chamber|B1|D
+174|Anile|Ceremonial EP|Koi Attack|B2|D
+174|Submorphics|Verona Highway|Dawn of the Rebirth|B1|D
+174|Keeno|Courage EP|Hypnotised||D
+174|Keeno|Courage EP|Courage||D
+174|Keeno|Courage EP|Disappear||D
+174|Keeno|Courage EP|Frenzy||D
+174|Keeno|Courage EP|Lights On||D
+174|Keeno|Courage EP|Colours of Your Heart||D
+174|Calibre|Shelflife 8|Thrubbin|A1|D
+174|Calibre|Shelflife 8|Wirly|C1|D
+174|Calibre|The Deep|Footloose|C2|D
+174|Tokyo Prose|Twelve Tones|Colours in Between|A2|D
+174|Tokyo Prose|Twelve Tones|Ultra Travolta|A3|D|*
+174|Tokyo Prose|Twelve Tones|Everybody's Fool|B1|D
+174|Tokyo Prose|Twelve Tones|Lift You Up (Satl Remix)|B2|D
+174|Marcus Intalex|Four:Fit EP|Step Forward|A2|D
+174|Lenzman|Bobby|Flatbush|A2|D
+174|Lenzman|Bobby|Cool Breeze|B2|D
+174|Satl feat. Steo|NQ State of Mind Vol. 1|All My Life (Tokyo Prose Remix)|A1|D
+174|Anile|NQ State of Mind Vol. 1|Juno's Position|B1|D
+174|Lenzman|NQ State of Mind Vol. 1|Walk On By (Satl Remix)|C3|D
+176|Calibre|Shelflife 8|Heat|B1|D
+176|Calibre|Shelflife 8|Don't Wonder|F2|D
+176|Kimyan Law|Coeur Calme|Vita|B1|D|*
+178|DRS|Space Cadet EP|Falling for You|B2|D|*`;
+function read(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}function str(k){try{return localStorage.getItem(k)||''}catch{return ''}}const key=t=>[t.artist,t.title,t.release,t.side].map(x=>String(x||'').toLowerCase().trim()).join('|');const evidence=read('vinyl-bpm-evidence',{});let tracks=(raw+'\n'+str('vinyl-custom-rows')).split('\n').filter(Boolean).map(s=>{let r=s.split('|'),ns=r[0].split('–').map(Number),e=evidence[r.slice(0,4).join('|')];return {bpm:ns.every(valid)?ns.reduce((a,b)=>a+b,0)/ns.length:null,display:r[0],artist:r[1],release:r[2],title:r[3],side:r[4],genre:r[5],source:e?.source||'Inherited catalogue',provisional:!!r[6]||ns.length>1}});let saved=read('vinyl-v8-tracks',[]);if(!Array.isArray(saved))saved=[];for(let t of saved){let i=tracks.findIndex(x=>key(x)===key(t));if(i<0)tracks.push(t);else tracks[i]=t}
+const fresh=()=>({track:null,bpm:null,mark:0,range:8,reset:false});let decks=[fresh(),fresh()],playing=0,mode='auto',proposal=null,slot=1,serial=0;const effective=d=>d.reset?0:d.mark*d.range/8, actual=d=>valid(d.bpm)?d.bpm*(1+effective(d)/100):null, clamp=(x,l,h)=>Math.max(l,Math.min(h,x)), inRange=(p,r)=>Math.abs(p)<=r+1e-8;
+function solve(a,b,mode='auto'){
+ if(!valid(a.bpm)||!valid(b.bpm))return null;
+ const current=actual(a), direct=(current/b.bpm-1)*100, large=Math.abs(a.bpm-b.bpm)>10||Math.abs(direct)>6, lo=Math.max(a.bpm*(1-a.range/100),b.bpm*(1-b.range/100)),hi=Math.min(a.bpm*(1+a.range/100),b.bpm*(1+b.range/100));
+ const balanced=2*a.bpm*b.bpm/(a.bpm+b.bpm), shared=lo<=hi+1e-8?clamp(balanced,lo,Math.max(lo,hi)):null;
+ let selected=mode==='auto'?(large?(shared!==null?'gradual':inRange(direct,16)?'extended':'bridge'):'direct'):mode;
+ if(selected==='direct'&&!inRange(direct,b.range))selected='unavailable';
+ if(selected==='gradual'&&shared===null)selected='unavailable';
+ if(selected==='extended'&&!inRange(direct,16))selected='unavailable';
+ if(['bridge','unavailable'].includes(selected))return {type:selected,current,direct,shared,large};
+ let tempo=selected==='gradual'?shared:current, pa=(tempo/a.bpm-1)*100,pb=(tempo/b.bpm-1)*100, br=selected==='extended'?16:b.range;
+ return {type:selected,current,direct,shared,large,tempo,pa,pb,ar:a.range,br,ma:pa*8/a.range,mb:pb*8/br};
 }
-</style></head><body><main><header><b>vinyl<span style="color:#8ce2c9">.</span></b><nav aria-label="Main navigation"><button data-tab="mix" aria-current="page">Mix</button><button data-tab="find">Find</button><button data-tab="collection">Collection</button></nav></header><section id="mix"><h1>Mix</h1><div class="mix-workspace"><div class="mix-decks">
-<div class="deck"><div><h2>Now playing</h2><div class="deck-track"><span id="playingName" class="deck-name">No track selected</span><span id="playingFacts" class="deck-facts" hidden></span></div><span id="playingTempo" class="playing-tempo" hidden></span></div><button id="chooseA">Choose</button></div>
-<div class="deck"><div><h2>Next track</h2><div class="deck-track"><span id="incomingName" class="deck-name">No track selected</span><span id="incomingFacts" class="deck-facts" hidden></span></div><span id="incomingPosition" class="playing-tempo" hidden></span></div><button id="chooseB">Choose</button></div>
-</div>
-<div class="mix-output"><div class="pitch-panel"><div><h2>Set incoming pitch</h2><output id="pitchResult" class="pitch-value" aria-live="polite">—</output><p id="pitchHint" class="muted">Choose two tracks or enter BPMs.</p><p id="confidence" class="warning"></p></div>
-<svg class="pitch-fader" viewBox="0 0 116 126" aria-hidden="true">
-<text x="33" y="11" text-anchor="middle" fill="#b7c5cc" font-size="10">Playing</text>
-<text x="86" y="11" text-anchor="middle" fill="#b7c5cc" font-size="10">Incoming</text>
-<path d="M33 23v84 M86 23v84" stroke="#53616b" stroke-width="4" stroke-linecap="round"/>
-<path d="M19 65h28 M72 65h28" stroke="#b7c5cc"/>
-<text x="5" y="27" fill="#b7c5cc" font-size="10">−</text><text x="5" y="69" fill="#b7c5cc" font-size="10">0</text><text x="5" y="111" fill="#b7c5cc" font-size="10">+</text>
-<rect id="playingKnob" x="22" y="60" width="22" height="10" rx="3" fill="#b7c5cc"/>
-<rect id="incomingKnob" x="75" y="60" width="22" height="10" rx="3" fill="#b7c5cc"/>
-<rect id="targetKnob" x="72" y="58" width="28" height="14" rx="4" fill="none" stroke="#8ce2c9" stroke-width="2" visibility="hidden"/>
-</svg></div>
-<button id="advance" class="primary advance" disabled>Make next track playing</button></div></div>
-<details class="mix-settings"><summary>Manual BPMs and pitch settings</summary><div class="settings-grid">
-<div><label for="aBpm">Playing BPM</label><input id="aBpm" type="number" min="1" max="300" step="any" placeholder="BPM"></div>
-<div><label for="bBpm">Next BPM</label><input id="bBpm" type="number" min="1" max="300" step="any" placeholder="BPM"></div>
-<div><label for="aPitch">Playing fader (%)</label><input id="aPitch" type="number" min="-16" max="16" step="any" value="0"></div>
-<div><label for="bPitch">Incoming fader now (%)</label><input id="bPitch" type="number" min="-16" max="16" step="any" value="0"></div>
-<div><label for="range">Pitch range</label><select id="range"><option value="8">±8%</option><option value="16">±16%</option></select></div></div>
-<p class="muted">Playing tempo <strong id="actual">—</strong></p>
-<details><summary>Alternative mixing strategies</summary><div id="strategies"></div></details></details>
-<details><summary>Closest matches in your collection</summary><div id="matches"></div></details></section><section id="find" hidden><h1>Find a track</h1><form id="searchForm" class="search-bar"><label for="query" class="sr-only">Search tracks, artists, or releases</label><input id="query" type="search" placeholder="Artist, track, or release" required><button class="primary">Search</button></form>
-<p id="searchStatus" role="status" class="muted"></p><div id="results"></div>
-<details class="secondary"><summary>Can’t find it?</summary><button type="button" id="manual">Add manually</button><div id="links"></div></details>
-</section><section id="collection" hidden><h1>Your collection</h1><div class="row"><p id="count" class="muted grow"></p><button id="add">Add track</button><button id="showPrepare">Prepare records</button></div><label for="filter">Search collection</label><input id="filter" placeholder="Artist, track, release"><details><summary>Filters and sorting</summary><label for="genre">Genre</label><select id="genre"><option value="">All genres</option><option value="D">DnB</option><option value="B">Breaks</option><option value="G">Dubstep / Grime</option><option value="O">Other</option></select><label for="sort">Sort by</label><select id="sort"><option value="bpm">BPM</option><option value="artist">Artist</option><option value="release">Release</option></select><label><input id="verified" type="checkbox" style="width:auto;min-height:auto"> Hide provisional BPMs</label></details><div id="library"></div><button id="export">Export collection CSV</button></section><section id="prepare" hidden><button id="backCollection">‹ Collection</button><h1>Prepare your records</h1><p class="muted">Physical releases sorted by median track BPM. Unknown tempos stay separate.</p><label for="packGenre">Genre</label><select id="packGenre"><option value="">All genres</option><option value="D">DnB</option><option value="B">Breaks</option><option value="G">Dubstep / Grime</option><option value="O">Other</option></select><div id="packing"></div><button id="exportPack">Export packing order CSV</button></section><footer>Online search: Sonovault. Manual lookup: <a href="https://getsongbpm.com/">GetSongBPM</a>.</footer></main><dialog id="picker"><h2>Choose a track</h2><input id="pickQuery" aria-label="Search tracks" placeholder="Search collection"><div id="pickList"></div><button id="closePicker">Cancel</button></dialog><dialog id="preview" aria-labelledby="previewTitle"><div class="pitch-preview"><h2 id="previewTitle"></h2><p id="previewBpm" class="tempo"></p></div><p id="previewArtist"></p><p id="previewRelease"></p><p id="previewSource" class="muted"></p><div class="preview-main"><button class="primary" id="previewNext">Use as next track</button><button id="previewSave">Save</button></div><div class="preview-other"><button id="previewPlay">Set as playing</button><button id="previewEdit">Edit</button><button id="previewClose">Close</button></div><p id="previewStatus" role="status"></p></dialog>
-<dialog id="editor"><form id="editForm"><h2 id="editTitle">Track details</h2><label for="ea">Artist</label><input id="ea" required><label for="et">Track</label><input id="et" required><label for="er">Release / vinyl</label><input id="er"><label for="eb">BPM (optional)</label><input id="eb" type="number" min="1" max="300" step="any"><div class="row"><button type="button" id="tap">Tap tempo</button><button type="button" id="tapReset">Reset taps</button><small id="tapStatus"></small></div><label for="es">BPM source</label><input id="es" placeholder="e.g. Beatport or tap estimate"><label for="eg">Genre</label><select id="eg"><option value="O">Other</option><option value="D">DnB</option><option value="B">Breaks</option><option value="G">Dubstep / Grime</option></select><label for="side">Side</label><input id="side"><p id="editStatus" role="status"></p><div class="actions"><button class="primary" type="submit">Save to collection</button><button type="button" id="useA">Play</button><button type="button" id="useB">Mix next</button><button type="button" id="closeEditor">Cancel</button></div></form></dialog><script>
-const raw="130|Plump DJs|A Plump Night Out|Electric Disco|A1|B\n130|Stanton Warriors|She Not In / Or Is She|She Not In|A|B\n130|Stanton Warriors|Headrock / Steal the Pressure|Headrock|A|B\n130|Stanton Warriors|Headrock / Steal the Pressure|Steal the Pressure|B|B|*\n132|Evil Nine|Crooked|Crooked (Original Vocal Mix)||B\n132|Ils|Next Level / Music|Music||B\n132|Stanton Warriors|Pop Ya Cork (Promo)|Pop Ya Cork||B\n133|Adam Freeland|We Want Your Soul|We Want Your Soul (Original)||B\n135|Ils|Next Level / Music|Next Level||B\n135|SCAR|The Wrong Side EP|The Wrong Side (2 Bad Mice Remix)||B\n136|Plump DJs|A Plump Night Out|The Push|B2|B\n136\u2013137|Plump DJs|A Plump Night Out|Move It With Your Mind|C2|B|*\n137|Plump DJs|A Plump Night Out|No Way|A2|B|*\n137|Plump DJs|A Plump Night Out|Scram|D2|B\n138|Plump DJs|A Plump Night Out|Fever|B1|B|*\n140|Plump DJs|A Plump Night Out|Remember My Name|D1|B\n140|SCAR|The Wrong Side EP|Beside Me||D|*\n140|Plastician|Beg to Differ|Intensive Snare|A1|G\n140|Plastician|Beg to Differ|Vio-Lent|C1|G\n140|Plastician|Beg to Differ|Japan|D1|G\n140|N-Type|Dark Matter / HP Sauce|HP Sauce|B|G\n142|Plastician|Beg to Differ|Symptomatic|C3|G\n143|Plastician|Beg to Differ|Badboy Sound|C2|G\n168|Marcus Intalex|Four:Fit EP|Jupiter|B1|D\n170|Calibre|Rudy|More Fool Me|A2|D\n172|LSB|Home EP|Give You Up|A1|D\n172|FD|Pleasure Rooms EP|Shawn Kemp|A1|D\n172|FD|Pleasure Rooms EP|Mama Told Me|A2|D\n172|FD|Pleasure Rooms EP|Double Drizzle|B1|D\n172|FD|Pleasure Rooms EP|Sails|B2|D\n172|Calibre|Shelflife 8|Breather|A2|D\n172|Calibre|Shelflife 8|No Sense|D1|D\n172|Calibre|Shelflife 8|I Can't Change You|D2|D\n172|Calibre|Shelflife 8|Fall Away|E2|D\n172|Calibre|The Deep|Complain|D1|D\n172|Calibre|The Deep|Blind for Bang|F1|D\n172|Calibre|Rudy|Tripping Out|C1|D\n172|Calibre|Rudy|No Stopping|E2|D\n172|Lenzman|Bobby|Rain|A1|D\n172|Lenzman|Bobby|Pictures of You|B1|D\n172|Lenzman|Bobby|Old Song|C1|D\n172|Lenzman|Bobby|My Heart|D1|D\n172|Submorphics|Verona Highway|Lucinda|A1|D\n172|Submorphics|Verona Highway|Orchestra 313|A3|D\n172|DRS|Space Cadet EP|Overdose|A2|D\n172|DRS|Space Cadet EP|Forget This All|B1|D\n172|Tokyo Prose|Twelve Tones|Succotash|A1|D|*\n172|Kimyan Law|Zawadi|Lavender|D1|D\n172|Kimyan Law|Coeur Calme|Eclairage|A2|D\n172|Kimyan Law|Coeur Calme|Run Ames|A5|D\n172|Kimyan Law|Coeur Calme|Ember|A4|D|*\n172|Kimyan Law|Coeur Calme|Copperclock|B2|D|*\n172|Kimyan Law|Coeur Calme|Blur|B3|D|*\n173|Calibre & High Contrast|Mr Majestic / The Other Side|Mr Majestic|A|D|*\n173|Calibre|Mr Majestic / The Other Side|The Other Side|B|D\n173|Calibre|Rudy|Stunted|A1|D\n173|Calibre|Rudy|The Game|B1|D\n173|Calibre|Rudy|Cousin|C2|D\n173|Calibre|Rudy|Dumb Bum|D2|D\n173|Calibre|Rudy|Hard to Believe|F2|D\n174|LSB|Home EP|Fade|A2|D\n174|LSB|Home EP|Home|B1|D\n174|LSB|Home EP|World of Ours|B2|D\n174|Anile|Ceremonial EP|Ceremonial|A1|D\n174|Anile|Ceremonial EP|Flow Chamber|B1|D\n174|Anile|Ceremonial EP|Koi Attack|B2|D\n174|Submorphics|Verona Highway|Dawn of the Rebirth|B1|D\n174|Keeno|Courage EP|Hypnotised||D\n174|Keeno|Courage EP|Courage||D\n174|Keeno|Courage EP|Disappear||D\n174|Keeno|Courage EP|Frenzy||D\n174|Keeno|Courage EP|Lights On||D\n174|Keeno|Courage EP|Colours of Your Heart||D\n174|Calibre|Shelflife 8|Thrubbin|A1|D\n174|Calibre|Shelflife 8|Wirly|C1|D\n174|Calibre|The Deep|Footloose|C2|D\n174|Tokyo Prose|Twelve Tones|Colours in Between|A2|D\n174|Tokyo Prose|Twelve Tones|Ultra Travolta|A3|D|*\n174|Tokyo Prose|Twelve Tones|Everybody's Fool|B1|D\n174|Tokyo Prose|Twelve Tones|Lift You Up (Satl Remix)|B2|D\n174|Marcus Intalex|Four:Fit EP|Step Forward|A2|D\n174|Lenzman|Bobby|Flatbush|A2|D\n174|Lenzman|Bobby|Cool Breeze|B2|D\n174|Satl feat. Steo|NQ State of Mind Vol. 1|All My Life (Tokyo Prose Remix)|A1|D\n174|Anile|NQ State of Mind Vol. 1|Juno's Position|B1|D\n174|Lenzman|NQ State of Mind Vol. 1|Walk On By (Satl Remix)|C3|D\n176|Calibre|Shelflife 8|Heat|B1|D\n176|Calibre|Shelflife 8|Don't Wonder|F2|D\n176|Kimyan Law|Coeur Calme|Vita|B1|D|*\n178|DRS|Space Cadet EP|Falling for You|B2|D|*";
-const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), valid=n=>Number(n)>0&&Number(n)<=300, fmt=n=>Math.abs(n)<.005?'0.00%':(n>0?'+':'')+n.toFixed(2)+'%', mid=s=>{let a=String(s).split('–').map(Number);return a.every(valid)?(a[0]+a.at(-1))/2:null};
-function read(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}let legacy='';try{legacy=localStorage.getItem('vinyl-custom-rows')||''}catch{}const evidence=read('vinyl-bpm-evidence',{});let tracks=(raw+'\n'+legacy).split('\n').filter(Boolean).map(s=>{let r=s.split('|'),e=evidence[r.slice(0,4).join('|')];return {bpm:mid(r[0]),display:r[0],artist:r[1],release:r[2],title:r[3],side:r[4],genre:r[5],provisional:!!r[6]||String(r[0]).includes('–'),source:e?.source||'Inherited catalogue',status:e?.status||'Not independently verified'}});const key=t=>[t.artist,t.title,t.release,t.side].map(x=>String(x||'').toLowerCase().trim()).join('|');for(const t of read('vinyl-v8-tracks',[])){let i=tracks.findIndex(x=>key(x)===key(t));if(i<0)tracks.push(t);else tracks[i]=t}let saved=read('vinyl-v8-tracks',[]),A=null,B=null,slot='B',editing=null,online=[],serial=0,pack=[];const matches=(t,q)=>q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>[t.artist,t.title,t.release].join(' ').toLowerCase().includes(w));const name=t=>t?`${t.artist} — ${t.title}`:'No track selected';const unknown=[['HLZ','Lunar Fields'],['Octane & DLR','Method in the Madness – Plate 1'],['Octane & DLR','Method in the Madness – Plate 2'],['Philth','Moments in Time – Part 1'],['Philth','Moments in Time – Part 2'],['Unknown','Unidentified DSM release']];
-function tab(id){for(const s of ['mix','find','collection','prepare'])$(s).hidden=s!==id;document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===(id==='prepare'?'collection':id)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(id==='collection')library();if(id==='prepare')packing();if(id==='mix')calculate();window.scrollTo(0,0)}document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('showPrepare').onclick=()=>tab('prepare');$('backCollection').onclick=()=>tab('collection');
-function card(track,action,label,extra=''){
-  const button=document.createElement('button');
-  button.type='button';button.className='track track-row';
-  if(label)button.setAttribute('aria-label', [label+': '+name(track), valid(track.bpm)?(track.display||track.bpm)+' BPM':'BPM unavailable', track.musicalKey?'Key '+track.musicalKey:''].filter(Boolean).join(', '));
-  const release=[track.release,track.side].filter(Boolean).map(esc).join(' · ');
-  const tempo=valid(track.bpm)?esc(track.display||track.bpm)+' <small>BPM</small>':'<small>BPM unavailable</small>';
-  button.innerHTML=`<span class="track-info"><strong>${esc(track.title)}</strong><span>${esc(track.artist)}</span>${release?'<span class="track-release">'+release+'</span>':''}<small>${esc(track.source||'Unknown source')}${track.provisional?' · provisional':''}${extra?' · '+esc(extra):''}</small></span><span class="tempo">${tempo}${track.musicalKey?'<small class="track-key">Key '+esc(track.musicalKey)+'</small>':''}</span>`;
-  button.onclick=()=>action(track);
-  return button;
+function tab(id){for(let s of ['mix','find','collection','prepare'])$(s).hidden=s!==id;document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(id==='collection')library();if(id==='prepare')packing();if(id==='mix')render();window.scrollTo(0,0)}document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+const trackName=d=>d.track?`${d.track.artist} — ${d.track.title}`:valid(d.bpm)?'Manual BPM':'No track selected';function card(t,action,label='Details',extra=''){let d=document.createElement('div');d.className='track';d.innerHTML=`<div class="row"><div class="title"><strong>${esc(t.title)}</strong><div>${esc(t.artist)}</div><small>${esc(t.release)}${t.side?' · '+esc(t.side):''}</small></div><strong>${valid(t.bpm)?esc(t.bpm)+' BPM':'—'}</strong></div><small>${esc(t.source||'Unknown source')} ${esc(extra)}</small><div><button type="button">${esc(label)}</button></div>`;d.querySelector('button').onclick=()=>action(t);return d}function list(id,items,action,label,extra=()=> ''){let el=$(id);el.replaceChildren();if(!items.length){el.textContent='No matching tracks.';return}for(let t of items)el.append(card(t,action,label,extra(t)))}const matches=(t,q)=>q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>[t.artist,t.title,t.release].join(' ').toLowerCase().includes(w));
+function selectTrack(t,i){let other=decks[1-i];if(other.track&&key(other.track)===key(t)){ $('mixStatus').textContent='That record is already assigned to the other deck.';tab('mix');return false;}if(i===playing&&valid(decks[i].bpm)&&!confirm('Replace the currently playing track?'))return false;decks[i].track=t;decks[i].bpm=valid(t.bpm)?+t.bpm:null;mode='auto';$('mixStatus').textContent='';tab('mix');return true}
+function picker(i){slot=i;$('pickQuery').value='';pickList();$('picker').showModal()}function pickList(){list('pickList',tracks.filter(t=>matches(t,$('pickQuery').value)&&(!decks[1-slot].track||key(t)!==key(decks[1-slot].track))).slice(0,150),t=>{$('picker').close();selectTrack(t,slot)},'Select')}$('pickQuery').oninput=pickList;$('closePicker').onclick=()=>$('picker').close();
+function fader(d,target,range=d.range){let pos=m=>55+clamp(m,-8,8)*5;return `<svg class="fader" viewBox="0 0 100 110" aria-label="Current and target physical fader positions"><line x1="52" x2="52" y1="15" y2="95" stroke="#64747d" stroke-width="5" stroke-linecap="round"/>${[-8,-4,0,4,8].map(n=>`<text x="28" y="${pos(n)+4}" text-anchor="end" fill="#aebbc3" font-size="10">${n>0?'+':''}${n}</text><line x1="42" x2="62" y1="${pos(n)}" y2="${pos(n)}" stroke="#82959e"/>`).join('')}<rect x="39" y="${pos(d.mark)-5}" width="26" height="10" rx="3" fill="#aebbc3"/>${Number.isFinite(target)?`<rect x="35" y="${pos(target)-7}" width="34" height="14" rx="4" stroke="#8ce2c9" stroke-width="2" fill="none"/>`:''}</svg>`}
+function render(){let a=decks[playing],b=decks[1-playing];proposal=solve(a,b,mode);let p=proposal;let has=p&&Number.isFinite(p.tempo);$('decks').innerHTML=[playing,1-playing].map((i,j)=>{let d=decks[i];return `<div class="panel"><div class="row"><div class="title"><small>${j?'Next track':'Now playing'} · Deck ${i?'B':'A'}</small><h2>${esc(trackName(d))}</h2>${valid(d.bpm)?`<strong style="color:#9be4d2">${d.bpm} BPM</strong>`:''}<p class="muted compact">${valid(d.bpm)?`${j?'Estimated cue tempo':'Playing at'} ${actual(d).toFixed(2)} BPM · `:''}Effective pitch ${fmt(effective(d))}</p></div><button data-choose="${i}">Choose</button></div><details ${d.track&&!valid(d.bpm)?'open':''}><summary>Deck settings · ${d.range===16?'×2':'±8%'}${d.reset?' · RESET':''}</summary><div class="grid"><label>Original BPM<input data-bpm="${i}" type="number" min="1" max="300" step="any" value="${d.bpm??''}"></label><label>Physical fader (±8)<input data-mark="${i}" type="number" min="-8" max="8" step="0.01" value="${d.mark.toFixed(2)}"></label><label>Pitch range<select data-range="${i}"><option value="8" ${d.range===8?'selected':''}>±8%</option><option value="16" ${d.range===16?'selected':''}>±16% · ×2</option></select></label><label>Quartz reset<select data-reset="${i}"><option value="0" ${!d.reset?'selected':''}>Off</option><option value="1" ${d.reset?'selected':''}>On</option></select></label></div><button data-clear="${i}">Remove track</button></details></div>`}).join('');
+ document.querySelectorAll('[data-choose]').forEach(e=>e.onclick=()=>picker(+e.dataset.choose));for(let field of ['bpm','mark','range','reset'])document.querySelectorAll('[data-'+field+']').forEach(e=>e.onchange=()=>{let i=+e.dataset[field],d=decks[i],v=+e.value;if(field==='bpm'){d.bpm=valid(v)?v:null}else if(field==='mark'){if(e.value!==''&&Number.isFinite(v)&&Math.abs(v)<=8)d.mark=v;else $('mixStatus').textContent='Physical fader must be between −8 and +8.'}else if(field==='range')d.range=v===16?16:8;else d.reset=!!v;mode='auto';render();document.querySelector(`[data-${field}="${i}"]`)?.closest('details')?.setAttribute('open','')});document.querySelectorAll('[data-clear]').forEach(e=>e.onclick=()=>{let d=decks[+e.dataset.clear];d.track=null;d.bpm=null;mode='auto';render()});
+ $('plan').hidden=!p;$('advance').disabled=true;if(p){let options=[['auto','Smart default'],['direct','Keep playing tempo'],['gradual','Gradual shared tempo'],['extended','Use ×2 on incoming'],['bridge','Find bridging record']];$('plan').innerHTML=`<label for="strategy">Mix strategy</label><select id="strategy">${options.map(([v,l])=>`<option value="${v}" ${v===mode?'selected':''}>${l}</option>`).join('')}</select>${has?`<p class="${p.large?'warning':'muted'}">${p.type==='gradual'?'Gradual tempo transition':p.type==='extended'?'Extended pitch range':'Standard beatmatch'}${Math.abs(a.bpm-b.bpm)>10?' · over 10 BPM apart':''}</p><small>Shared mixing tempo</small><div class="big">${p.tempo.toFixed(2)} BPM</div><div class="grid">${[[a,p.pa,p.ma,p.ar,'Playing'],[b,p.pb,p.mb,p.br,'Incoming']].map(([d,ep,m,r,l],i)=>`<div><small>${l} · Deck ${(i?1-playing:playing)?'B':'A'}</small><h2>${fmt(ep)} effective</h2>${fader(d,m,r)}<strong>${fmt(m)} marking</strong><p class="compact">${r!==d.range?'Switch to ×2 first. ':''}${d.reset?(i?'Turn RESET off. ':'While RESET is on, move fader to 0, then disengage RESET before gradual adjustment. '):''}${Math.abs(m-(d.reset&&!i?0:d.mark))<.005?'Keep fader position':`Move ${m<(d.reset&&!i?0:d.mark)?'up':'down'} ${Math.abs(m-(d.reset&&!i?0:d.mark)).toFixed(2)} points${i?'':' gradually'}`}</p></div>`).join('')}</div>${p.type==='gradual'?`<p>Before mixing, gradually ${p.tempo>=p.current?'increase':'decrease'} playing tempo from ${p.current.toFixed(2)} to ${p.tempo.toFixed(2)} BPM. Hold both speeds through the mix. After the outgoing record is removed, optionally ease the new playing record towards ${b.bpm} BPM.</p>`:''}<p class="warning">${Math.max(Math.abs(p.pa),Math.abs(p.pb))>6?'Large speed change may noticeably alter the music. ':''}Estimated pitch only — align beats and fine-tune by ear.</p><details open><summary>Confirm actual fader settings after beatmatching</summary><div class="grid"><label>Playing final marking<input id="finalA" type="number" min="-8" max="8" step="any" value="${p.ma.toFixed(4)}"></label><label>Incoming final marking<input id="finalB" type="number" min="-8" max="8" step="any" value="${p.mb.toFixed(4)}"></label></div><p id="finalDelta" class="muted compact">Confirm you applied these positions and ranges on the physical decks.</p></details><label><input id="confirmed" type="checkbox" style="width:auto;min-height:0"> I have adjusted the decks and completed the mix</label>`:`<p class="warning">${p.type==='bridge'?'Use a bridging record.':'This strategy is outside the available range.'}</p><p>Direct incoming pitch: ${fmt(p.direct)}. ${p.shared!==null?'A shared tempo is available: '+p.shared.toFixed(2)+' BPM. Choose gradual shared tempo.':'No shared tempo in the current ranges. Try changing the incoming deck range to ±16% in Deck settings, then recalculate, or choose a bridging record.'}</p>`}`;$('strategy').onchange=e=>{mode=e.target.value;render()};if(has){const check=()=>{let delta=Math.abs(a.bpm*(1+(+$('finalA').value*p.ar/8)/100)-b.bpm*(1+(+$('finalB').value*p.br/8)/100));$('finalDelta').textContent=delta>.25?'Entered settings differ by '+delta.toFixed(2)+' estimated BPM. Verify the mix by ear before confirming.':'Confirm you applied these positions and ranges on the physical decks.';$('advance').disabled=!$('confirmed').checked||!['finalA','finalB'].every(id=>$(id).value!==''&&Number.isFinite(+$(id).value)&&Math.abs(+$(id).value)<=8)};$('confirmed').onchange=check;$('finalA').oninput=$('finalB').oninput=check}}
+ let current=actual(a);if(p&&(p.type==='bridge'||p.type==='unavailable')&&valid(b.bpm)){let bridges=tracks.filter(t=>valid(t.bpm)&&(!a.track||key(t)!==key(a.track))&&(!b.track||key(t)!==key(b.track))&&t.bpm>Math.min(a.bpm,b.bpm)&&t.bpm<Math.max(a.bpm,b.bpm)).map(t=>{let first=solve(a,{...b,bpm:t.bpm});if(!first||!Number.isFinite(first.tempo))return null;let second=solve({bpm:t.bpm,mark:first.mb,range:first.br,reset:false},{...a,bpm:b.bpm},'auto');if(!second||!Number.isFinite(second.tempo))return null;return {t,first,second,score:Math.max(Math.abs(first.pa),Math.abs(first.pb),Math.abs(second.pa),Math.abs(second.pb))}}).filter(Boolean).sort((x,y)=>x.score-y.score).slice(0,6);let div=document.createElement('div');div.innerHTML='<h2>Bridging records</h2><p class="muted">Two feasible mixes, calculated using current deck ranges. Select an intermediate record, then reselect the original target after the mix.</p>';if(!bridges.length)div.append('No suitable single bridge found in your collection. Try more intermediate tracks or a non-beatmatched transition.');for(let x of bridges)div.append(card(x.t,t=>selectTrack(t,1-playing),'Use bridge',`Mix 1: ${x.first.tempo.toFixed(1)} BPM · Mix 2: ${x.second.tempo.toFixed(1)} BPM`));$('plan').append(div)}let candidates=current?tracks.filter(t=>valid(t.bpm)&&(!a.track||key(t)!==key(a.track))&&(!b.track||key(t)!==key(b.track))).map(t=>({t,plan:solve(a,{...b,bpm:t.bpm},'auto')})).filter(x=>x.plan&&Number.isFinite(x.plan.tempo)).sort((x,y)=>Math.abs(x.plan.direct)-Math.abs(y.plan.direct)).slice(0,8):[];list('matches',candidates.map(x=>x.t),t=>selectTrack(t,1-playing),'Mix next',t=>{let s=solve(a,{...b,bpm:t.bpm});return `Direct ${fmt(s.direct)} · ${s.type==='gradual'?'shared '+s.tempo.toFixed(1)+' BPM':s.type}`});if(!current)$('matches').textContent='Choose the playing record first.';
 }
-function list(id,items,action,label,extra=()=> ''){let el=$(id);el.replaceChildren();if(!items.length){el.textContent='No matching tracks.';return}for(const t of items)el.append(card(t,action,label,extra(t)))}
-function selectTrack(t,s){if(s==='A'){A=t;$('aBpm').value=t.bpm||''}else{B=t;$('bBpm').value=t.bpm||''}calculate();tab('mix')}
-function showDeck(nameId,factsId,track,bpm){
-  $(nameId).textContent=track?name(track):valid(bpm)?'Manual tempo':name(track);
-  const facts=[];
-  if(valid(bpm))facts.push((track?.display||bpm)+' BPM');
-  if(track?.musicalKey)facts.push('Key '+track.musicalKey);
-  const label=$(factsId);
-  label.textContent=facts.join(' · ');
-  label.hidden=!facts.length;
-}
-function readMix(){
-  const playingBpm=Number($('aBpm').value);
-  const nextBpm=Number($('bBpm').value);
-  const currentPitch=Number($('aPitch').value);
-  const incomingPitch=Number($('bPitch').value);
-  const range=Number($('range').value);
-  const actual=valid(playingBpm)&&Math.abs(currentPitch)<=16?playingBpm*(1+currentPitch/100):null;
-  const nextPitch=actual!==null&&valid(nextBpm)?(actual/nextBpm-1)*100:null;
-  return {playingBpm,nextBpm,currentPitch,incomingPitch,range,actual,nextPitch};
-}
-function calculate(){
-  const {playingBpm,nextBpm,currentPitch,incomingPitch,range,actual,nextPitch}=readMix();
-  showDeck('playingName','playingFacts',A,playingBpm);
-  showDeck('incomingName','incomingFacts',B,nextBpm);
-  const actualLabel=actual===null?'':Number(actual.toFixed(2))+' BPM';
-  const playingTempo=$('playingTempo');
-  playingTempo.hidden=!actualLabel;
-  playingTempo.textContent=playingTempo.hidden?'':Math.abs(currentPitch)<.005
-    ? 'Fader at 0.00%' : `Playing at ${actualLabel} · fader ${fmt(currentPitch)}`;
-  const incomingPosition=$('incomingPosition');
-  incomingPosition.hidden=!valid(nextBpm);
-  incomingPosition.textContent=`Fader now ${fmt(incomingPitch)}`;
-  const movement=nextPitch===null?null:nextPitch-incomingPitch;
-  const incomingInRange=Math.abs(incomingPitch)<=range;
-  $('actual').textContent=actualLabel||'—';
-  $('pitchResult').textContent=nextPitch===null?'—':fmt(nextPitch);
-  $('pitchHint').textContent=nextPitch===null
-    ? (actual!==null?'Choose the next track or enter its BPM.':'Choose two tracks or enter BPMs.')
-    : Math.abs(nextPitch)>range
-      ? 'Outside selected range'+(Math.abs(nextPitch)<=16?' — switch to ±16% if available.':'.')
-      : !incomingInRange
-        ? 'Check the incoming fader value against the selected range.'
-        : Math.abs(movement)<.005
-          ? `Already matched at ${actualLabel}`
-          : `Move incoming fader ${movement>0?'down':'up'} ${Math.abs(movement).toFixed(2)} points from ${fmt(incomingPitch)}.`;
-  const faderY=pitch=>65+Math.max(-1,Math.min(1,pitch/range))*42;
-  $('playingKnob').setAttribute('y',faderY(currentPitch)-5);
-  $('incomingKnob').setAttribute('y',faderY(incomingPitch)-5);
-  $('targetKnob').setAttribute('visibility',nextPitch===null||Math.abs(nextPitch)>range?'hidden':'visible');
-  if(nextPitch!==null)$('targetKnob').setAttribute('y',faderY(nextPitch)-7);
-  $('advance').disabled=nextPitch===null||Math.abs(nextPitch)>range||!incomingInRange;
-  $('confidence').textContent=[A,B].some(track=>track&&(track.provisional||track.source==='Inherited catalogue'))?'Estimated adjustment — verify BPM and fine-tune by ear.':'';
-  $('strategies').textContent=nextPitch===null?'Select both tempos.':`Meet halfway at ${((actual+nextBpm)/2).toFixed(2)} BPM: playing ${fmt(((actual+nextBpm)/2/playingBpm-1)*100)}, incoming ${fmt(((actual+nextBpm)/2/nextBpm-1)*100)}. Match incoming original tempo: playing ${fmt((nextBpm/playingBpm-1)*100)}, incoming 0%.`;
-  const candidates=actual?tracks.filter(track=>valid(track.bpm)&&(!A||key(track)!==key(A))&&Math.abs(actual/track.bpm-1)*100<=range).sort((left,right)=>Math.abs(actual/left.bpm-1)-Math.abs(actual/right.bpm-1)).slice(0,6):[];
-  list('matches',candidates,track=>selectTrack(track,'B'),'Mix next',track=>fmt((actual/track.bpm-1)*100));
-  if(!actual)$('matches').textContent='Set the playing tempo to see matches.';
-}
-$('aBpm').oninput=()=>{A=null;calculate()};$('bBpm').oninput=()=>{B=null;calculate()};$('aPitch').oninput=$('bPitch').oninput=$('range').onchange=calculate;$('advance').onclick=()=>{
-  const {nextPitch,currentPitch,incomingPitch,range}=readMix();
-  if(nextPitch===null||Math.abs(nextPitch)>range||Math.abs(incomingPitch)>range)return;
-  A=B;
-  B=null;
-  $('aBpm').value=$('bBpm').value;
-  $('aPitch').value=nextPitch.toFixed(4);
-  $('bPitch').value=String(currentPitch);
-  $('bBpm').value='';
-  calculate();
-};
-function picker(s){slot=s;$('pickQuery').value='';pickList();$('picker').showModal()}function pickList(){list('pickList',tracks.filter(t=>matches(t,$('pickQuery').value)).slice(0,100),t=>{$('picker').close();selectTrack(t,slot)},'Select')}$('chooseA').onclick=()=>picker('A');$('chooseB').onclick=()=>picker('B');$('pickQuery').oninput=pickList;$('closePicker').onclick=()=>$('picker').close();
-function library(){let a=tracks.filter(t=>matches(t,$('filter').value)&&(!$('genre').value||t.genre===$('genre').value)&&(!$('verified').checked||!t.provisional));let s=$('sort').value;a.sort((x,y)=>s==='bpm'?(x.bpm||999)-(y.bpm||999):String(x[s]).localeCompare(String(y[s])));$('count').textContent=`${a.length} of ${tracks.length} tracks`;list('library',a,previewTrack)}for(let id of ['filter','genre','sort','verified'])$(id).oninput=library;
-let taps=[];function edit(t={}){editing=t;$('ea').value=t.artist||'';$('et').value=t.title||'';$('er').value=t.release||'';$('eb').value=t.bpm||'';$('es').value=t.source||'';$('eg').value=t.genre||'O';$('side').value=t.side||'';$('editStatus').textContent='';taps=[];$('tapStatus').textContent='';$('editor').showModal()}function formTrack(){let bpm=+$('eb').value;const track={artist:$('ea').value.trim(),title:$('et').value.trim(),release:$('er').value.trim()||$('et').value.trim(),bpm:valid(bpm)?bpm:null,display:editing?.bpm===bpm?editing.display:String(bpm),source:$('es').value.trim()||'Unverified manual entry',genre:$('eg').value,side:$('side').value.trim(),provisional:true};if(editing?.musicalKey&&key(editing)===key(track))track.musicalKey=editing.musicalKey;return track}function use(s){if(!$('editForm').reportValidity())return;let t=formTrack();if(!valid(t.bpm)){$('editStatus').textContent='Enter a BPM before mixing.';return}$('editor').close();selectTrack(t,s)}$('useA').onclick=()=>use('A');$('useB').onclick=()=>use('B');$('closeEditor').onclick=()=>$('editor').close();$('add').onclick=$('manual').onclick=()=>edit();function saveTrack(track){
-  const next=saved.filter(item=>key(item)!==key(track));
-  next.push(track);
-  try{localStorage.setItem('vinyl-v8-tracks',JSON.stringify(next))}catch{return false}
-  saved=next;
-  const index=tracks.findIndex(item=>key(item)===key(track));
-  if(index<0)tracks.push(track);else tracks[index]=track;
-  library();
-  return true;
-}
-$('editForm').onsubmit=event=>{
-  event.preventDefault();
-  if(!saveTrack(formTrack())){$('editStatus').textContent='Storage unavailable. Track not saved.';return}
-  $('editor').close();
-  $('searchStatus').textContent='Saved to collection on this device.';
-};
-function previewTrack(track){
-  const dialog=$('preview'), tempoAvailable=valid(track.bpm);
-  $('previewTitle').textContent=track.title;
-  $('previewArtist').textContent=track.artist;
-  $('previewRelease').textContent=[track.release,track.side].filter(Boolean).join(' · ');
-  $('previewBpm').textContent=(tempoAvailable?(track.display||track.bpm)+' BPM':'BPM unavailable')+(track.musicalKey?' · Key '+track.musicalKey:'');
-  $('previewSource').textContent=(track.source||'Unknown source')+(track.provisional?' · provisional':'');
-  $('previewStatus').textContent='';
-  $('previewNext').disabled=$('previewPlay').disabled=!tempoAvailable;
-  $('previewNext').onclick=()=>{dialog.close();selectTrack(track,'B')};
-  $('previewPlay').onclick=()=>{dialog.close();selectTrack(track,'A')};
-  $('previewEdit').onclick=()=>{dialog.close();edit(track)};
-  $('previewClose').onclick=()=>dialog.close();
-  $('previewSave').onclick=()=>{$('previewStatus').textContent=saveTrack(track)?'Saved to collection.':'Storage unavailable. Track not saved.'};
-  dialog.showModal();
-}
-$('tap').onclick=()=>{let n=performance.now();if(n-taps.at(-1)>2500)taps=[];taps.push(n);if(taps.length>17)taps.shift();let b=60000*(taps.length-1)/(n-taps[0]);$('tapStatus').textContent=taps.length<5?`${taps.length} / 5 taps`:b.toFixed(2)+' BPM';if(taps.length>=5&&valid(b)){$('eb').value=b.toFixed(2);$('es').value='Tap tempo estimate'}};$('tapReset').onclick=()=>{taps=[];$('tapStatus').textContent='Reset';};
-function links(){let q=$('query').value; $('links').innerHTML=['beatport.com','volumo.com','junodownload.com','getsongbpm.com','songbpm.com','tunebat.com','discogs.com'].map(d=>`<p><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('site:'+d+' '+q+' BPM')}">${d}</a></p>`).join('')}function localMatches(query){
-  return tracks.filter(track=>matches(track,query.replace(/[—–|]/g,' '))).slice(0,20);
-}
-$('query').oninput=()=>{
-  serial++;
-  $('results').replaceChildren();
-  $('searchStatus').textContent='';
-  links();
-};
-$('searchForm').onsubmit=async event=>{
-  event.preventDefault();
-  const query=$('query').value.trim();
-  if(!query)return;
-  const searchId=++serial;
-  const local=localMatches(query);
-  if(local.length)list('results',local,previewTrack);
-  $('searchStatus').textContent=local.length?'Checking online sources…':'Searching…';
-  try{
-    const url=new URL('https://black-moon-9961.a-eftyhiou.workers.dev/');
-    url.searchParams.set('q',query);
-    let [artist,title]=query.split(/\s+[—–-]\s+|\s*\|\s*/);
-    if(!title){
-      const known=tracks.filter(track=>query.toLowerCase().startsWith(track.artist.toLowerCase()+' '))
-        .sort((left,right)=>right.artist.length-left.artist.length)[0];
-      if(known){artist=known.artist;title=query.slice(artist.length).trim()}
-    }
-    if(artist&&title){url.searchParams.set('artist',artist);url.searchParams.set('title',title)}
-    const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(15000)});
-    const data=await response.json();
-    if(searchId!==serial)return;
-    if(!response.ok||!Array.isArray(data.results))throw Error(data.error||'Online search unavailable.');
-    online=data.results.map(track=>({
-      artist:(track.artists||[]).map(credit=>typeof credit==='string'?credit:credit.name).join(', ')||'Unknown artist',
-      title:track.title,release:track.releases?.[0]?.title||'',
-      bpm:valid(track.bpm)?Number(track.bpm):null,
-      musicalKey:[track.key_alphanumeric,track.key,track.key_musical,track.key_open].find(value=>typeof value==='string'&&value.trim())?.trim()||null,
-      source:track.source||data.source||'Sonovault',provisional:true,genre:'O',side:''
-    }));
-    const results=[...local,...online];
-    list('results',results,previewTrack);
-    $('searchStatus').textContent=(results.length?`${local.length} in collection · ${online.length} online`:'Try a shorter search or add a track manually.')+(data.warning?' '+data.warning:'');
-  }catch(error){
-    if(searchId!==serial)return;
-    list('results',local,previewTrack);
-    $('searchStatus').textContent=local.length?'Online search unavailable. Collection matches are shown.':(error.message||'Online search unavailable.');
-  }
-};
-function packing(){let g=$('packGenre').value,m=new Map();for(let t of tracks.filter(t=>!g||t.genre===g)){let k=t.release==='NQ State of Mind Vol. 1'?t.release:t.artist+'|'+t.release;if(!m.has(k))m.set(k,[]);m.get(k).push(t)}pack=[...m.values()].map(ts=>{let ns=ts.map(t=>t.bpm).filter(valid).sort((a,b)=>a-b);return {artist:ts[0].release==='NQ State of Mind Vol. 1'?'Various Artists':ts[0].artist,release:ts[0].release,tempo:ns.length?(ns[Math.floor(ns.length/2)]+ns[Math.floor((ns.length-1)/2)])/2:null,ts}});if(!g||g==='D')for(let [artist,release] of unknown)if(!pack.some(x=>x.release===release))pack.push({artist,release,tempo:null,ts:[]});pack.sort((a,b)=>(a.tempo||999)-(b.tempo||999));$('packing').replaceChildren();let i=0;for(let x of pack){let d=document.createElement('div');d.className='track';d.innerHTML=`<div class="row"><div class="grow"><strong>${x.tempo?++i+'. ':''}${esc(x.release)}</strong><div>${esc(x.artist)}</div></div><div class="tempo">${x.tempo??'Unknown'}</div></div><small>${x.ts.length} tracks · ${x.tempo?'median BPM':'tempo not established'}</small>`;if(x.ts.length){let dt=document.createElement('details');dt.innerHTML='<summary>View tracks</summary>';for(let t of x.ts)dt.append(card(t,edit));d.append(dt)}$('packing').append(d)}}$('packGenre').onchange=packing;function csv(rows,file){let url=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('export').onclick=()=>csv([['Artist','Track','Release','BPM','Side','Genre','Source'],...tracks.map(t=>[t.artist,t.title,t.release,t.display||t.bpm,t.side,t.genre,t.source])],'vinyl-library.csv');$('exportPack').onclick=()=>csv([['Artist','Release','Median BPM'],...pack.map(t=>[t.artist,t.release,t.tempo])],'vinyl-packing-order.csv');calculate();links();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.getRegistrations().then(rs=>rs.filter(r=>r.scope===new URL('./',location.href).href).forEach(r=>r.unregister())).catch(()=>{});
+$('advance').onclick=()=>{let p=proposal;if(!p||!Number.isFinite(p.tempo)||!$('confirmed')?.checked)return;let ma=+$('finalA').value,mb=+$('finalB').value;if(['finalA','finalB'].some(id=>$(id).value==='')||![ma,mb].every(n=>Number.isFinite(n)&&Math.abs(n)<=8))return;let a=decks[playing],b=decks[1-playing];a.mark=ma;b.mark=mb;a.range=p.ar;b.range=p.br;a.reset=false;b.reset=false;a.track=null;a.bpm=null;playing=1-playing;mode='auto';$('mixStatus').textContent='Transition complete. Incoming deck is free.';render()};$('resetSession').onclick=()=>{if(confirm('Clear both track assignments and reset recorded deck settings to zero? Only do this if your physical decks match.')){decks=[fresh(),fresh()];playing=0;mode='auto';$('mixStatus').textContent='Session cleared.';render()}};
+function library(){let ts=tracks.filter(t=>matches(t,$('filter').value)&&(!$('genre').value||t.genre===$('genre').value)&&(!$('verified').checked||!t.provisional)).sort((a,b)=>$('sort').value==='bpm'?(a.bpm||999)-(b.bpm||999):String(a[$('sort').value]).localeCompare(String(b[$('sort').value])));$('count').textContent=`${ts.length} of ${tracks.length} tracks`;list('library',ts,edit)}$('filter').oninput=$('genre').onchange=$('sort').onchange=$('verified').onchange=library;
+let editing=null,taps=[];function edit(t={}){editing=t;for(let [id,k] of [['ea','artist'],['et','title'],['er','release'],['eb','bpm'],['es','source'],['side','side']])$(id).value=t[k]??'';$('eg').value=t.genre||'O';$('editStatus').textContent='';taps=[];$('tapStatus').textContent='';$('editor').showModal()}function formTrack(){let n=+$('eb').value;return {artist:$('ea').value.trim(),title:$('et').value.trim(),release:$('er').value.trim()||$('et').value.trim(),bpm:valid(n)?n:null,display:valid(n)?String(n):'',source:$('es').value.trim()||'Unverified manual entry',genre:$('eg').value,side:$('side').value.trim(),provisional:true}}function use(i){if(!$('editForm').reportValidity())return;let t=formTrack();if(!valid(t.bpm)){$('editStatus').textContent='Enter a valid BPM.';return}$('editor').close();selectTrack(t,i)}$('useA').onclick=()=>use(playing);$('useB').onclick=()=>use(1-playing);$('closeEditor').onclick=()=>$('editor').close();$('manual').onclick=$('add').onclick=()=>edit();$('editForm').onsubmit=e=>{e.preventDefault();let t=formTrack(),next=saved.filter(x=>key(x)!==key(t));next.push(t);try{localStorage.setItem('vinyl-v8-tracks',JSON.stringify(next));saved=next;let i=tracks.findIndex(x=>key(x)===key(t));if(i<0)tracks.push(t);else tracks[i]=t;$('editor').close();library();render();$('searchStatus').textContent='Saved to collection on this device.'}catch{$('editStatus').textContent='Storage unavailable. Track not saved.'}};$('tap').onclick=()=>{let n=performance.now();if(n-taps.at(-1)>2500)taps=[];taps.push(n);if(taps.length>17)taps.shift();let b=60000*(taps.length-1)/(n-taps[0]);$('tapStatus').textContent=taps.length<5?`${taps.length} / 5 taps`:b.toFixed(2)+' BPM';if(taps.length>=5&&valid(b)){$('eb').value=b.toFixed(2);$('es').value='Tap tempo estimate'}};
+function localSearch(){list('results',tracks.filter(t=>matches(t,$('query').value)).slice(0,30),edit);$('searchStatus').textContent='Collection matches. Search online for more.'}$('query').oninput=()=>{serial++;localSearch()};$('searchForm').onsubmit=async e=>{e.preventDefault();let q=$('query').value.trim(),id=++serial,parts=q.split(/\s+[—–-]\s+|\s*\|\s*/),artist=$('artistOverride').value.trim(),title=$('titleOverride').value.trim();if(!artist&&!title&&parts.length===2)[artist,title]=parts;let known=tracks.filter(t=>q.toLowerCase().startsWith(t.artist.toLowerCase()+' ')).sort((a,b)=>b.artist.length-a.artist.length)[0];if(!artist&&!title&&known){artist=known.artist;title=q.slice(artist.length).trim()}$('searchStatus').textContent='Searching Sonovault…';try{let u=new URL('https://black-moon-9961.a-eftyhiou.workers.dev/');u.searchParams.set('q',q);if(artist&&title){u.searchParams.set('artist',artist);u.searchParams.set('title',title)}let res=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(15000)}),j=await res.json();if(id!==serial)return;let rs=j.results||j.data?.results||(Array.isArray(j)?j:null);if(!res.ok||!Array.isArray(rs))throw Error('Search unavailable');let online=rs.map(r=>({artist:(r.artists||[]).map(a=>typeof a==='string'?a:a.name).join(', ')||artist,title:r.title,release:r.releases?.[0]?.title||'',bpm:valid(r.bpm)?Number(r.bpm):null,source:'Sonovault',provisional:true,genre:'O',side:''}));list('results',online,edit);$('searchStatus').textContent=online.length?`${online.length} online results · check exact mix and release.`:'No online matches. Try Artist — Track or manual lookup.'}catch(err){if(id!==serial)return;localSearch();$('searchStatus').textContent='Online search unavailable. Collection results remain available.'}};
+let pack=[];function packing(){let m=new Map();for(let t of tracks.filter(t=>!$('packGenre').value||t.genre===$('packGenre').value)){let k=t.release==='NQ State of Mind Vol. 1'?t.release:t.artist+'|'+t.release;if(!m.has(k))m.set(k,[]);m.get(k).push(t)}pack=[...m.values()].map(ts=>{let ns=ts.map(t=>t.bpm).filter(valid).sort((a,b)=>a-b);return {artist:ts[0].release==='NQ State of Mind Vol. 1'?'Various Artists':ts[0].artist,release:ts[0].release,tempo:ns.length?(ns[Math.floor(ns.length/2)]+ns[Math.floor((ns.length-1)/2)])/2:null,ts}});for(let [artist,release] of [['HLZ','Lunar Fields'],['Octane & DLR','Method in the Madness – Plate 1'],['Octane & DLR','Method in the Madness – Plate 2'],['Philth','Moments in Time – Part 1'],['Philth','Moments in Time – Part 2'],['Unknown','Unidentified DSM release']])if((!$('packGenre').value||$('packGenre').value==='D')&&!pack.some(x=>x.release===release))pack.push({artist,release,tempo:null,ts:[]});pack.sort((a,b)=>(a.tempo||999)-(b.tempo||999));$('packing').replaceChildren();for(let x of pack){let d=document.createElement('div');d.className='track';d.innerHTML=`<strong>${esc(x.release)}</strong><div>${esc(x.artist)} · ${x.tempo??'Unknown'} BPM</div>`;if(x.ts.length){let dt=document.createElement('details');dt.innerHTML='<summary>View tracks</summary>';for(let t of x.ts)dt.append(card(t,edit));d.append(dt)}$('packing').append(d)}}$('packGenre').onchange=packing;function csv(rows,file){let url=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('export').onclick=()=>csv([['Artist','Track','Release','BPM','Side','Genre','Source'],...tracks.map(t=>[t.artist,t.title,t.release,t.display||t.bpm,t.side,t.genre,t.source])],'vinyl-library.csv');$('exportPack').onclick=()=>csv([['Artist','Release','Median BPM'],...pack.map(t=>[t.artist,t.release,t.tempo])],'vinyl-packing-order.csv');render();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.getRegistrations().then(rs=>rs.filter(r=>r.scope===new URL('./',location.href).href).forEach(r=>r.unregister())).catch(()=>{});
 </script></body></html>
