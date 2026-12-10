@@ -7,6 +7,9 @@ h1{margin:0 0 14px}
 .deck{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#1b2227}
 .deck h2,.pitch-panel h2{margin:0 0 3px;font-size:14px;color:#b7c5cc}
 .deck-name{font-weight:650;overflow-wrap:anywhere}
+.deck-track{display:flex;align-items:baseline;gap:3px 9px;flex-wrap:wrap}
+.deck-facts{color:#a0e5d2;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.track-key{display:block;margin-top:2px;color:#b7c5cc;font-size:12px;font-weight:600;text-align:right}
 .deck button{flex-shrink:0}
 .pitch-panel{display:flex;align-items:center;justify-content:space-between;min-height:158px;padding:14px 16px;background:#1d302d;border:1px solid #38544d;border-radius:14px}
 .pitch-panel p{margin:2px 0;font-size:14px}
@@ -29,8 +32,8 @@ h1{margin:0 0 14px}
 #backCollection{margin-bottom:12px}
 @media(min-width:560px){.mix-decks{grid-template-columns:1fr 1fr}}
 </style></head><body><main><header><b>vinyl<span style="color:#8ce2c9">.</span></b></header><section id="mix"><h1>Mix</h1><div class="mix-decks">
-<div class="deck"><div><h2>Now playing</h2><div id="playingName" class="deck-name">No track selected</div></div><button id="chooseA">Choose</button></div>
-<div class="deck"><div><h2>Next track</h2><div id="incomingName" class="deck-name">No track selected</div></div><button id="chooseB">Choose</button></div>
+<div class="deck"><div><h2>Now playing</h2><div class="deck-track"><span id="playingName" class="deck-name">No track selected</span><span id="playingFacts" class="deck-facts" hidden></span></div></div><button id="chooseA">Choose</button></div>
+<div class="deck"><div><h2>Next track</h2><div class="deck-track"><span id="incomingName" class="deck-name">No track selected</span><span id="incomingFacts" class="deck-facts" hidden></span></div></div><button id="chooseB">Choose</button></div>
 </div>
 <div class="pitch-panel"><div><h2>Set incoming pitch</h2><output id="pitchResult" class="pitch-value" aria-live="polite">—</output><p id="pitchHint" class="muted">Choose two tracks or enter BPMs.</p><p id="confidence" class="warning"></p></div>
 <svg class="pitch-fader" viewBox="0 0 90 150" role="img" aria-label="Pitch fader position"><rect x="29" y="12" width="5" height="126" rx="2" fill="#53616b"/><path d="M39 12h8 M39 75h8 M39 138h8" stroke="#aebbc3"/><text x="50" y="16" fill="#aebbc3" font-size="11">−</text><text x="50" y="79" fill="#aebbc3" font-size="11">0</text><text x="50" y="142" fill="#aebbc3" font-size="11">+</text><rect id="knob" x="17" y="66" width="29" height="18" rx="4" fill="#8ce2c9"/></svg></div>
@@ -54,19 +57,28 @@ function tab(id){for(const s of ['mix','find','collection','prepare'])$(s).hidde
 function card(track,action,label,extra=''){
   const button=document.createElement('button');
   button.type='button';button.className='track track-row';
-  if(label)button.setAttribute('aria-label',label+': '+name(track));
+  if(label)button.setAttribute('aria-label', [label+': '+name(track), valid(track.bpm)?(track.display||track.bpm)+' BPM':'BPM unavailable', track.musicalKey?'Key '+track.musicalKey:''].filter(Boolean).join(', '));
   const release=[track.release,track.side].filter(Boolean).map(esc).join(' · ');
   const tempo=valid(track.bpm)?esc(track.display||track.bpm)+' <small>BPM</small>':'<small>BPM unavailable</small>';
-  button.innerHTML=`<span class="track-info"><strong>${esc(track.title)}</strong><span>${esc(track.artist)}</span>${release?'<span class="track-release">'+release+'</span>':''}<small>${esc(track.source||'Unknown source')}${track.provisional?' · provisional':''}${extra?' · '+esc(extra):''}</small></span><span class="tempo">${tempo}</span>`;
+  button.innerHTML=`<span class="track-info"><strong>${esc(track.title)}</strong><span>${esc(track.artist)}</span>${release?'<span class="track-release">'+release+'</span>':''}<small>${esc(track.source||'Unknown source')}${track.provisional?' · provisional':''}${extra?' · '+esc(extra):''}</small></span><span class="tempo">${tempo}${track.musicalKey?'<small class="track-key">Key '+esc(track.musicalKey)+'</small>':''}</span>`;
   button.onclick=()=>action(track);
   return button;
 }
 function list(id,items,action,label,extra=()=> ''){let el=$(id);el.replaceChildren();if(!items.length){el.textContent='No matching tracks.';return}for(const t of items)el.append(card(t,action,label,extra(t)))}
 function selectTrack(t,s){if(s==='A'){A=t;$('aBpm').value=t.bpm||'';$('aPitch').value=0}else{B=t;$('bBpm').value=t.bpm||''}calculate();tab('mix')}
-function calculate(){let a=+$('aBpm').value,b=+$('bBpm').value,p=+$('aPitch').value,r=+$('range').value,ok=valid(a)&&Math.abs(p)<=16,actual=ok?a*(1+p/100):null,n=ok&&valid(b)?(actual/b-1)*100:null;$('playingName').textContent=A?name(A):valid(a)?a+' BPM · manual':name(A);$('incomingName').textContent=B?name(B):valid(b)?b+' BPM · manual':name(B);$('actual').textContent=actual?actual.toFixed(2)+' BPM':'—';$('pitchResult').textContent=n===null?'—':fmt(n);$('pitchHint').textContent=n===null?'Choose two tracks or enter BPMs.':Math.abs(n)>r?'Outside selected range'+(Math.abs(n)<=16?' — switch to ±16% if available.':'.'):Math.abs(n)<.005?'Zero pitch':n>0?'Speed up · move fader down':'Slow down · move fader up';$('knob').setAttribute('y',66+Math.max(-1,Math.min(1,(n||0)/r))*63);$('advance').disabled=n===null||Math.abs(n)>r;$('confidence').textContent=[A,B].some(t=>t&&(t.provisional||t.source==='Inherited catalogue'))?'Estimated adjustment — verify BPM and fine-tune by ear.':'';$('strategies').textContent=n===null?'Select both tempos.':`Meet halfway at ${((actual+b)/2).toFixed(2)} BPM: playing ${fmt(((actual+b)/2/a-1)*100)}, incoming ${fmt(((actual+b)/2/b-1)*100)}. Match incoming original tempo: playing ${fmt((b/a-1)*100)}, incoming 0%.`;let candidates=actual?tracks.filter(t=>valid(t.bpm)&&(!A||key(t)!==key(A))&&Math.abs(actual/t.bpm-1)*100<=r).sort((x,y)=>Math.abs(actual/x.bpm-1)-Math.abs(actual/y.bpm-1)).slice(0,6):[];list('matches',candidates,t=>selectTrack(t,'B'),'Mix next',t=>fmt((actual/t.bpm-1)*100));if(!actual)$('matches').textContent='Set the playing tempo to see matches.'}
+function showDeck(nameId,factsId,track,bpm){
+  $(nameId).textContent=track?name(track):valid(bpm)?'Manual tempo':name(track);
+  const facts=[];
+  if(valid(bpm))facts.push((track?.display||bpm)+' BPM');
+  if(track?.musicalKey)facts.push('Key '+track.musicalKey);
+  const label=$(factsId);
+  label.textContent=facts.join(' · ');
+  label.hidden=!facts.length;
+}
+function calculate(){let a=+$('aBpm').value,b=+$('bBpm').value,p=+$('aPitch').value,r=+$('range').value,ok=valid(a)&&Math.abs(p)<=16,actual=ok?a*(1+p/100):null,n=ok&&valid(b)?(actual/b-1)*100:null;showDeck('playingName','playingFacts',A,a);showDeck('incomingName','incomingFacts',B,b);$('actual').textContent=actual?actual.toFixed(2)+' BPM':'—';$('pitchResult').textContent=n===null?'—':fmt(n);$('pitchHint').textContent=n===null?'Choose two tracks or enter BPMs.':Math.abs(n)>r?'Outside selected range'+(Math.abs(n)<=16?' — switch to ±16% if available.':'.'):Math.abs(n)<.005?'Zero pitch':n>0?'Speed up · move fader down':'Slow down · move fader up';$('knob').setAttribute('y',66+Math.max(-1,Math.min(1,(n||0)/r))*63);$('advance').disabled=n===null||Math.abs(n)>r;$('confidence').textContent=[A,B].some(t=>t&&(t.provisional||t.source==='Inherited catalogue'))?'Estimated adjustment — verify BPM and fine-tune by ear.':'';$('strategies').textContent=n===null?'Select both tempos.':`Meet halfway at ${((actual+b)/2).toFixed(2)} BPM: playing ${fmt(((actual+b)/2/a-1)*100)}, incoming ${fmt(((actual+b)/2/b-1)*100)}. Match incoming original tempo: playing ${fmt((b/a-1)*100)}, incoming 0%.`;let candidates=actual?tracks.filter(t=>valid(t.bpm)&&(!A||key(t)!==key(A))&&Math.abs(actual/t.bpm-1)*100<=r).sort((x,y)=>Math.abs(actual/x.bpm-1)-Math.abs(actual/y.bpm-1)).slice(0,6):[];list('matches',candidates,t=>selectTrack(t,'B'),'Mix next',t=>fmt((actual/t.bpm-1)*100));if(!actual)$('matches').textContent='Set the playing tempo to see matches.'}
 $('aBpm').oninput=()=>{A=null;calculate()};$('bBpm').oninput=()=>{B=null;calculate()};$('aPitch').oninput=$('range').onchange=calculate;$('advance').onclick=()=>{let n=(+$('aBpm').value*(1+$('aPitch').value/100)/+$('bBpm').value-1)*100;A=B;B=null;$('aBpm').value=$('bBpm').value;$('aPitch').value=n.toFixed(4);$('bBpm').value='';calculate()};function picker(s){slot=s;$('pickQuery').value='';pickList();$('picker').showModal()}function pickList(){list('pickList',tracks.filter(t=>matches(t,$('pickQuery').value)).slice(0,100),t=>{$('picker').close();selectTrack(t,slot)},'Select')}$('chooseA').onclick=()=>picker('A');$('chooseB').onclick=()=>picker('B');$('pickQuery').oninput=pickList;$('closePicker').onclick=()=>$('picker').close();
 function library(){let a=tracks.filter(t=>matches(t,$('filter').value)&&(!$('genre').value||t.genre===$('genre').value)&&(!$('verified').checked||!t.provisional));let s=$('sort').value;a.sort((x,y)=>s==='bpm'?(x.bpm||999)-(y.bpm||999):String(x[s]).localeCompare(String(y[s])));$('count').textContent=`${a.length} of ${tracks.length} tracks`;list('library',a,previewTrack)}for(let id of ['filter','genre','sort','verified'])$(id).oninput=library;
-let taps=[];function edit(t={}){editing=t;$('ea').value=t.artist||'';$('et').value=t.title||'';$('er').value=t.release||'';$('eb').value=t.bpm||'';$('es').value=t.source||'';$('eg').value=t.genre||'O';$('side').value=t.side||'';$('editStatus').textContent='';taps=[];$('tapStatus').textContent='';$('editor').showModal()}function formTrack(){let bpm=+$('eb').value;return {artist:$('ea').value.trim(),title:$('et').value.trim(),release:$('er').value.trim()||$('et').value.trim(),bpm:valid(bpm)?bpm:null,display:editing?.bpm===bpm?editing.display:String(bpm),source:$('es').value.trim()||'Unverified manual entry',genre:$('eg').value,side:$('side').value.trim(),provisional:true}}function use(s){if(!$('editForm').reportValidity())return;let t=formTrack();if(!valid(t.bpm)){$('editStatus').textContent='Enter a BPM before mixing.';return}$('editor').close();selectTrack(t,s)}$('useA').onclick=()=>use('A');$('useB').onclick=()=>use('B');$('closeEditor').onclick=()=>$('editor').close();$('add').onclick=$('manual').onclick=()=>edit();function saveTrack(track){
+let taps=[];function edit(t={}){editing=t;$('ea').value=t.artist||'';$('et').value=t.title||'';$('er').value=t.release||'';$('eb').value=t.bpm||'';$('es').value=t.source||'';$('eg').value=t.genre||'O';$('side').value=t.side||'';$('editStatus').textContent='';taps=[];$('tapStatus').textContent='';$('editor').showModal()}function formTrack(){let bpm=+$('eb').value;const track={artist:$('ea').value.trim(),title:$('et').value.trim(),release:$('er').value.trim()||$('et').value.trim(),bpm:valid(bpm)?bpm:null,display:editing?.bpm===bpm?editing.display:String(bpm),source:$('es').value.trim()||'Unverified manual entry',genre:$('eg').value,side:$('side').value.trim(),provisional:true};if(editing?.musicalKey&&key(editing)===key(track))track.musicalKey=editing.musicalKey;return track}function use(s){if(!$('editForm').reportValidity())return;let t=formTrack();if(!valid(t.bpm)){$('editStatus').textContent='Enter a BPM before mixing.';return}$('editor').close();selectTrack(t,s)}$('useA').onclick=()=>use('A');$('useB').onclick=()=>use('B');$('closeEditor').onclick=()=>$('editor').close();$('add').onclick=$('manual').onclick=()=>edit();function saveTrack(track){
   const next=saved.filter(item=>key(item)!==key(track));
   next.push(track);
   try{localStorage.setItem('vinyl-v8-tracks',JSON.stringify(next))}catch{return false}
@@ -87,7 +99,7 @@ function previewTrack(track){
   $('previewTitle').textContent=track.title;
   $('previewArtist').textContent=track.artist;
   $('previewRelease').textContent=[track.release,track.side].filter(Boolean).join(' · ');
-  $('previewBpm').textContent=tempoAvailable?(track.display||track.bpm)+' BPM':'BPM unavailable';
+  $('previewBpm').textContent=(tempoAvailable?(track.display||track.bpm)+' BPM':'BPM unavailable')+(track.musicalKey?' · Key '+track.musicalKey:'');
   $('previewSource').textContent=(track.source||'Unknown source')+(track.provisional?' · provisional':'');
   $('previewStatus').textContent='';
   $('previewNext').disabled=$('previewPlay').disabled=!tempoAvailable;
@@ -134,6 +146,7 @@ $('searchForm').onsubmit=async event=>{
       artist:(track.artists||[]).map(credit=>typeof credit==='string'?credit:credit.name).join(', ')||'Unknown artist',
       title:track.title,release:track.releases?.[0]?.title||'',
       bpm:valid(track.bpm)?Number(track.bpm):null,
+      musicalKey:[track.key_alphanumeric,track.key,track.key_musical,track.key_open].find(value=>typeof value==='string'&&value.trim())?.trim()||null,
       source:track.source||data.source||'Sonovault',provisional:true,genre:'O',side:''
     }));
     const results=[...local,...online];
